@@ -27,25 +27,34 @@ These criteria define observable behavior. Detailed test cases will be added dur
 - [ ] Resume and skip-existing behavior use persisted job/input/recipe identity.
 - [ ] Outputs are validated and a batch report is produced.
 
-## Skills and styles
-- [ ] Built-in and custom skills are discoverable through a registry.
-- [ ] Folder import and UI import are both supported.
-- [ ] New skills are validated before activation.
-- [ ] Styles support built-in presets and user-created workflows.
-- [ ] Workflow versions can be pinned to batch runs.
-- [ ] Missing optional skills produce a clear validation message, not a core crash.
-- [ ] Third-party code is not executed without explicit approval.
+## Extension ecosystem
+- [ ] Extension registry discovers built-in and imported extensions without auto-activating third-party executable code.
+- [ ] Folder-based and UI-based import/install are supported.
+- [ ] Skills, model adapters, model packs and non-executable asset packs have distinct validated manifests/contracts.
+- [ ] User can install, enable, disable, update, rollback and uninstall compatible extensions.
+- [ ] A new compatible skill can be installed without changing core source modules.
+- [ ] A model pack can be installed/removed independently of the core app and adapter code.
+- [ ] Asset packs can add fonts, transitions, effects, animations, overlays or templates without core code changes where supported by existing render nodes.
+- [ ] Model/asset installation displays source, version, size, license, checksum/integrity and compatibility information.
+- [ ] Missing optional models/assets disable only dependent operations and provide actionable messages.
+- [ ] Model loading is on demand; no silent model downloads.
+- [ ] CPU/GPU/RAM/VRAM requirements are checked before model execution.
+- [ ] Model-generated content is reviewable and does not silently modify the timeline.
+- [ ] Recipe/workflow/batch records pin exact extension and asset versions.
+- [ ] Removing an extension does not delete user projects or recipes; missing dependencies are reported.
+- [ ] Third-party executable code requires explicit approval and appropriate isolation.
 
 ## Architecture and portability
-- [ ] Core domain modules have no mandatory AI framework dependency.
+- [ ] Core domain modules have no mandatory AI framework or model-weight dependency.
 - [ ] Core modules do not hardcode Colab or OS-specific paths.
-- [ ] Project and recipe formats are versioned.
+- [ ] Project, recipe, manifest and workflow formats are versioned.
 - [ ] API and UI delegate to shared application services.
 - [ ] Hardware encoding capability is detected separately from AI inference capability.
 - [ ] Job state survives supported process/runtime restarts.
+- [ ] Asset packs are handled as data and are not permitted to execute scripts.
 
 ## Quality
 - [ ] UI has clear loading, empty, validation, running, paused, failed, and completed states.
 - [ ] Destructive overwrite operations require an explicit policy or confirmation.
 - [ ] Logs and reports expose actionable error categories.
-- [ ] Supported formats, runtime limitations, and optional dependencies are documented.
+- [ ] Supported formats, runtime limitations, licenses and optional dependencies are documented.
