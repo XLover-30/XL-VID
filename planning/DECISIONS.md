@@ -18,6 +18,11 @@ This document records decisions established in product discussions. Open technic
 | D-010 | Core engine is AI-free; AI utilities are optional and isolated. | Accepted |
 | D-011 | API is designed for a future external controller; no built-in agent. | Accepted |
 | D-012 | Colab, Windows, and Linux are target runtimes, subject to capability checks. | Accepted |
+| D-013 | Extension platform distinguishes executable skills, model adapters, model packs and non-executable asset packs. | Accepted |
+| D-014 | Model weights and optional AI dependencies are installed separately and loaded on demand; they are not mandatory core dependencies. | Accepted |
+| D-015 | Asset packs can add supported fonts, transitions, effects, animations and templates without modifying core modules. | Accepted |
+| D-016 | Recipes and batch runs pin exact versions of required skills, models and assets. | Accepted |
+| D-017 | Third-party executable extensions require explicit approval; non-executable asset packs are treated as data. | Accepted |
 
 ## Open decisions for planning review
 
@@ -26,9 +31,12 @@ This document records decisions established in product discussions. Open technic
 - Whether XL EDIT MVP targets simple/manual editing first or a broader NLE feature set.
 - Recipe mapping rules for different-duration and differently structured source videos.
 - Initial built-in skills and which are core deterministic operations versus optional plugins.
-- Plugin packaging, dependency isolation, and trust model.
+- Initial model adapter/runtime choices and supported model-pack formats.
+- Whether the first release includes a curated extension catalog or only local import.
+- Extension signing/trust policy and exact process/container isolation mechanism.
+- Asset-pack format and font licensing/registration behavior across runtimes.
 - Job concurrency defaults for Colab and local machines.
-- Project/recipe migration and backward-compatibility policy.
+- Project/recipe/manifest migration and backward-compatibility policy.
 - Authentication model for local-only API versus remote access.
 - Accessibility, keyboard shortcut, and responsive layout requirements.
 
