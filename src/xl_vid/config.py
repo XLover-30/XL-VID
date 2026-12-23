@@ -21,6 +21,13 @@ class AppConfig:
         object.__setattr__(self, "cache_root", self.cache_root.expanduser().resolve())
 
     def is_media_path_allowed(self, candidate: Path) -> bool:
-        """Return true only when the resolved candidate is inside an allowed root."""
-        resolved = candidate.expanduser().resolve(strict=False)
-        return any(resolved == root or root in resolved.parents for root in self.allowed_media_roots)
+        """Check the resolved path (including existing symlink targets) against allowed roots."""
+        try:
+            resolved = candidate.expanduser().resolve(strict=False)
+            return any(
+                resolved == root or root in resolved.parents
+                for root in self.allowed_media_roots
+            )
+        except (OSError, RuntimeError, ValueError):
+            # Resolution failures, including symlink loops, fail closed.
+            return False
