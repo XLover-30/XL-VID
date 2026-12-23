@@ -4,7 +4,7 @@ import os
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Mapping
+from typing import Mapping, Protocol
 
 
 class RuntimeKind(StrEnum):
@@ -17,6 +17,14 @@ class RuntimeProfile:
     kind: RuntimeKind
     platform: str
     ephemeral: bool
+
+
+class RuntimeAdapter(Protocol):
+    """Runtime-specific implementation consumed through a stable interface."""
+
+    def profile(self, environ: Mapping[str, str] | None = None) -> RuntimeProfile: ...
+
+    def paths(self, *, drive_root: Path | None = None) -> "RuntimePaths": ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,3 +65,19 @@ def prepare_runtime_paths(paths: RuntimePaths) -> RuntimePaths:
     for path in (paths.data_root, paths.cache_root, paths.output_root):
         path.mkdir(parents=True, exist_ok=True)
     return paths
+
+
+@dataclass(frozen=True, slots=True)
+class ColabRuntimeAdapter:
+    """Initial adapter implementation; local/Windows/Linux adapters can follow this contract."""
+
+    content_root: Path = Path("/content")
+
+    def profile(self, environ: Mapping[str, str] | None = None) -> RuntimeProfile:
+        detected = detect_runtime(environ)
+        if detected.kind is not RuntimeKind.COLAB:
+            raise RuntimeError("ColabRuntimeAdapter requires Colab environment markers")
+        return detected
+
+    def paths(self, *, drive_root: Path | None = None) -> RuntimePaths:
+        return colab_runtime_paths(self.content_root, drive_root=drive_root)
