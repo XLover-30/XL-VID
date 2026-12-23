@@ -7,7 +7,7 @@
 4. **Extension system:** deterministic skills, optional AI adapters/models, effects, transitions, asset packs, styles, import/export and render backends.
 5. **Infrastructure/adapters:** FFmpeg/FFprobe, optional PyAV/OpenCV, storage, SQLite, hardware/runtime probing, process supervisor, model runtimes, API server and OS/Colab/Android adapters.
 
-Core domain code must not import UI frameworks, vendor SDKs, model libraries, notebook modules or platform-specific paths.
+Core domain code must not import UI frameworks, vendor SDKs, model libraries, notebook modules or platform-specific paths. Application services receive typed interfaces; runtime adapters implement those interfaces. The same project document and use-case contracts must behave consistently across runtimes.
 
 ## 2. Canonical project and timeline
 Use a versioned, non-destructive project format independent of UI and renderer. Store project/sequence metadata, rational timebase/frame rate, resolution, pixel aspect, color space, audio sample rate, stable media IDs and source URI abstractions; tracks and independently editable timeline objects; effects/keyframes/transitions/markers/ranges/nested sequences/groups; schema/app versions, autosave/recovery metadata and dependency references.
@@ -56,7 +56,7 @@ Distinct categories: Skill/Operation, AI Model Adapter, Model Pack, Asset Pack, 
 SQLite is a suitable initial local project/job database; project documents and media remain portable files. Persist project snapshots, autosaves, job states, logs, retry counts, input fingerprints, dependency versions, capability snapshot reference and output validation. Long-running tasks expose job IDs and progress events.
 
 ## 12. Runtime adapters
-Use configurable storage roots and capability detection. No hardcoded /content, Windows drive letters or Android paths in core. Runtime adapters provide filesystem access, process execution, hardware/codec discovery, cache paths, telemetry quality and lifecycle handling for Windows, Linux, Colab and Termux. Colab ephemeral storage and Android SAF/background limits are explicit.
+Use configurable storage roots and capability detection. No hardcoded /content, Windows drive letters or Android paths in core. Runtime adapters provide filesystem access, process execution, hardware/codec discovery, cache paths, telemetry quality and lifecycle handling for Colab, Windows, Linux and Termux. Colab uses ephemeral `/content` for active data/cache; Drive persistence is explicit and opt-in, never auto-mounted. Colab sessions and `/content` can reset without warning. Android SAF/background limits are explicit.
 
 ## 13. Security and reliability
 Validate archive/media paths, API inputs and extension manifests. Use allowed roots, least-privilege tokens, TLS for remote access, audit logs, resource limits, safe temporary outputs and atomic finalization. Never overwrite originals. Isolate untrusted executable extensions. Fail one batch item independently unless fail-fast is explicitly chosen.

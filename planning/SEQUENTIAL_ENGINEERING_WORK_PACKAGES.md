@@ -11,7 +11,7 @@ Each package must have: scope, prerequisite contracts, implementation tasks, tes
 - WP-0003: Rational timebase, frame/timecode conversion, VFR ingest and audio clock policy.
 - WP-0004: Typed Render Graph and capability contract; no raw FFmpeg command stored as project data.
 - WP-0005: Preview/render separation, backend interfaces and parity test plan.
-- WP-0006: Runtime adapters for Windows, Linux, Colab, Termux; storage/process/security boundaries.
+- WP-0006: Runtime adapters for Colab first, then Windows/Linux/Termux; storage/process/security boundaries.
 - WP-0007: Responsive web design system, desktop/tablet/mobile navigation and timeline interaction prototype.
 - WP-0008: Capability snapshot, operation capability, preflight result, error catalogue and resource budget schema.
 - WP-0009: Job state machine, checkpoint semantics, atomic output and restart recovery contract.
@@ -20,15 +20,16 @@ Each package must have: scope, prerequisite contracts, implementation tasks, tes
 **Exit:** architecture decisions recorded; prototype/benchmark evidence exists for high-risk choices; user approves Phase 1.
 
 ## Stage 1 — Portable foundation and diagnostics
-- WP-0101: App configuration, structured logging, typed errors and diagnostics.
-- WP-0102: SQLite schema/migrations and durable job/project state.
-- WP-0103: Platform/runtime and storage adapters with safe allowed roots.
-- WP-0104: CPU/RAM/disk/GPU/codec/filter/permission probes with confidence/unknown state.
-- WP-0105: Operation capability evaluator and preflight dry-run API.
-- WP-0106: Resource budget policy, scheduler admission control and pressure simulation.
-- WP-0107: Worker process boundary, cancellation and crash/restart recovery.
-- WP-0108: Capability center UI and localized actionable error messages.
-**Exit:** simulated unsupported CPU, missing encoder, low disk/RAM and permission errors block or degrade correctly; recovery tests pass.
+- WP-0101: Platform-neutral package/configuration, rational time primitives, structured errors and capability contracts. (CI passed on Ubuntu + Windows.)
+- WP-0102: Colab-first runtime bootstrap and storage adapter contract; keep core platform-neutral and add Windows/Linux adapters later.
+- WP-0103: SQLite schema/migrations and durable job/project state.
+- WP-0104: Full platform/runtime and storage adapters for Windows/Linux/Colab/Termux with safe allowed roots.
+- WP-0105: CPU/RAM/disk/GPU/codec/filter/permission probes with confidence/unknown state.
+- WP-0106: Operation capability evaluator and preflight dry-run API.
+- WP-0107: Resource budget policy, scheduler admission control and pressure simulation.
+- WP-0108: Worker process boundary, cancellation and crash/restart recovery.
+- WP-0109: Capability center UI and localized actionable error messages.
+**Exit:** Colab CPU smoke test passes; simulated unsupported CPU, missing encoder, low disk/RAM and permission errors block or degrade correctly; recovery tests pass.
 
 ## Stage 2 — Responsive application shell and XL CLIP minimum complete workflow
 - WP-0201: Single responsive web shell, XL EDIT/XL CLIP switcher, desktop/tablet/mobile breakpoints.
