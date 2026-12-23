@@ -4,9 +4,13 @@ XL-VID is a cross-platform video production suite with two workspaces: **XL EDIT
 
 ## Engineering status
 
-This repository is being built in sequential, testable work packages. See [the work-package plan](planning/SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md), [system architecture](planning/SYSTEM_ARCHITECTURE.md), and [technical decisions](planning/DECISIONS.md).
+The core/domain layer is platform-neutral. Runtime-specific filesystem, process, hardware and lifecycle behavior belongs in adapters, so the same project model and services can later target Google Colab, Linux and Windows. See the [work-package plan](planning/SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md), [system architecture](planning/SYSTEM_ARCHITECTURE.md), and [technical decisions](planning/DECISIONS.md).
 
-**Current implementation checkpoint:** WP-0101 — portable engine foundation. This checkpoint introduces a small Python domain/runtime foundation and tests. It is not a working NLE, renderer, or batch transcoder yet.
+**Current implementation checkpoint:** WP-0101 foundation plus the initial Colab runtime adapter. This is not yet a working NLE, renderer, or batch transcoder.
+
+## Google Colab first
+
+See [Colab Quickstart](docs/COLAB_QUICKSTART.md). The current bootstrap detects Colab conservatively, keeps working data/cache in ephemeral `/content`, and uses Google Drive for outputs only when the user explicitly mounts and supplies a Drive path.
 
 ## Development
 
@@ -14,20 +18,20 @@ Requirements: Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
 python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-The foundation is deliberately standard-library-first. FFmpeg/FFprobe integration, persistent SQLite jobs, media scanning, rendering, and the web application will be introduced in their own work packages behind explicit contracts.
+The foundation is standard-library-first. FFmpeg/FFprobe media operations, persistent SQLite jobs, media scanning, rendering and the web application remain separate work packages.
 
 ## Safety and support
 
-- Source media is read-only by default; future operations must write to distinct output paths.
+- Source media is read-only by default; operations must write to distinct output paths.
 - Capability probes distinguish unavailable and unknown measurements.
-- Runtime support is operation-specific; Android/Termux and Colab have documented constraints.
-- Resource supervision is best-effort. The application cannot guarantee prevention of OS-level OOM termination or sudden power loss.
+- Runtime support is operation-specific; Colab sessions/storage are ephemeral, and Android/Termux has additional constraints.
+- Resource supervision is best-effort. The application cannot guarantee prevention of OS-level OOM termination, session loss or sudden power failure.
 - AI is optional and user-invoked; no AI model is required for core workflows.
 
 See [Platform Support](planning/PLATFORM_SUPPORT.md) and [Acceptance Criteria](planning/ACCEPTANCE_CRITERIA.md).
