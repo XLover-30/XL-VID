@@ -1,92 +1,58 @@
 # XL-VID Product Vision
 
 ## 1. Product definition
+XL-VID is a modular video-editing and media-processing platform with two first-class, visually distinct workspaces sharing one deterministic media engine.
 
-XL-VID is a cross-runtime, AI-neutral media production platform built around two complementary workspaces and an automation API.
-
-| Workspace / capability | Primary purpose | Operating model |
+| Workspace | Purpose | Main interaction |
 |---|---|---|
-| **XL EDIT** | Create and refine an edit manually | Human-directed, timeline-based editing |
-| **XL CLIP** | Process many media files consistently | Profile/recipe-driven batch processing |
-| **Story-to-Video** | Turn a supplied story/script into an editable video plan and rendered video | External-controller-directed, deterministic execution |
-| **External Controller API** | Let Excel Prime, ChatGPT or another compatible AI/app orchestrate work | Versioned commands, structured plans and permission checks |
+| **XL EDIT** | Detailed manual video editing | Frame/time-accurate multi-track timeline, preview and inspector |
+| **XL CLIP** | Processing and batch automation | Folder scan, processing profile, job queue and reports |
 
-The product is not an autonomous AI editor and does not require a built-in AI model. External AI can be used as a planner/controller, but XL-VID remains responsible for deterministic media operations, validation, timeline assembly, rendering and job tracking.
+Supporting capabilities include reusable edit recipes, optional small AI utilities, story/script planning, extensible effects/assets/models, and a vendor-neutral external-controller API. XL-VID is user-directed software, not an autonomous prompt-driven editor.
 
-## 2. Core user journeys
+## 2. XL EDIT
+A non-linear editor with independently editable tracks and objects:
+- Video, audio, text/title, subtitle, image/graphic, overlay and adjustment/effect tracks.
+- Timestamp/timecode and frame-accurate timeline, snapping, zoom, markers, ranges and playhead.
+- Clip trim, split, move, ripple/roll/slip/slide operations where supported.
+- Multi-track compositing, transitions, keyframes and effect stacks.
+- Preview monitor, source monitor, media bins, inspector and timeline.
+- Audio mixing, color correction, captions, titles, graphics and export.
+- Non-destructive project save, autosave, undo/redo, recovery and relinking.
 
-### Edit-to-batch
-1. Open XL EDIT.
-2. Import a representative source and manually create the desired edit.
-3. Save the result as a reusable Edit Recipe.
-4. Choose **Send to XL CLIP**.
-5. Select source/output folders, scan mode and filters.
-6. Preview recipe mapping, run the batch and review the report.
+## 3. XL CLIP
+A separate processing workspace for:
+- Current-folder and recursive scanning; media filters and safe source/output rules.
+- One-file and multi-file jobs, profiles, recipes, mapping and dry-run previews.
+- Transcode, remux, resize, crop, trim, extract audio, normalize audio, watermark, subtitle burn/mux and other registered deterministic operations.
+- Persistent queues, per-file progress, concurrency/resource limits, retries, checkpoints, resume, skip, cancellation and reports.
+- Processing outputs never silently overwrite source files.
 
-### Direct batch
-1. Open XL CLIP.
-2. Choose a saved processing profile or recipe.
-3. Select source and output folders.
-4. Run the batch without entering XL EDIT.
+## 4. Shared user journeys
+**Edit-to-batch:** create an edit in XL EDIT → validate and save a versioned recipe → map input roles/variables → send to XL CLIP → preview mappings → process folder → inspect report.
 
-### Story-to-Video with an external AI
-1. User supplies a story/script, either written manually or prepared with Excel Prime, ChatGPT or another AI.
-2. External controller converts the script into a versioned **Story Edit Plan**: scenes, narration/dialogue, shot intent, timing, media requirements, captions, audio, transitions, visual assets and export settings.
-3. Controller queries XL-VID capabilities and available media/assets before choosing operations.
-4. XL-VID validates the plan and reports missing media, unsupported operations, duration conflicts, model/asset dependencies and any decisions needing user input.
-5. User previews the storyboard/scene list, shot-to-media mapping, timeline and estimated output.
-6. After approval, XL-VID creates a project/timeline or recipe and renders using its deterministic engine and installed skills/assets.
-7. User reviews output; corrections can be requested through the controller or made manually in XL EDIT.
-8. The approved plan can be saved as a reusable workflow/recipe and optionally run against a batch of stories or source folders.
+**Story-to-Video:** user supplies a script → optional external AI/controller or human creates a structured scene plan → XL-VID validates media/capabilities → user reviews storyboard/timeline → project is created and rendered → project remains editable in XL EDIT.
 
-The external AI may also help generate or select narration, captions, images or video assets if the user has configured those services. Such generation is optional and must be clearly separated from XL-VID's local editing/rendering functions.
+**AI-assisted editing:** user explicitly invokes an installed small model for transcription, subtitle timing, scene detection, silence detection, speech cleanup, smart reframing or similar supported tasks. Results are proposals/assets; the user reviews and accepts them.
 
-## 3. Product principles
+## 5. Product principles
+- **Manual control:** all creative decisions are inspectable and editable.
+- **AI optionality:** no AI dependency for ordinary editing, processing or rendering. Small models are optional extensions, loaded on demand.
+- **Deterministic execution:** a validated project/recipe produces predictable render operations with recorded versions/settings.
+- **One canonical project model:** UI, API, recipes and story plans operate on shared typed domain services.
+- **Non-destructive editing:** source files remain unchanged; edits are stored as project instructions and rendered to new outputs.
+- **Professional workflow depth:** prioritize timeline precision, media management, audio, color, effects, export, reliability and accessibility.
+- **Extensible by contract:** new skills, adapters, models, assets, styles and backends do not require rewriting core.
+- **Portability with honest capability reporting:** runtime adapters isolate platform differences; unsupported features are clearly disabled/reported.
+- **Safe user authority:** no arbitrary shell execution, silent external uploads, unapproved paid services or destructive overwrite.
 
-### AI-neutral core
-Core editing, project management, timeline assembly, batch processing and rendering do not require AI. There is no mandatory model, prompt interpreter, autonomous agent or vendor-specific AI dependency.
+## 6. Platform targets
+Windows and Linux desktop/local server, Google Colab notebook runtime, and Android via Termux are supported through adapters. The same repository and project format should be usable where dependencies permit. On Android, the intended baseline is CLI/backend and responsive browser access; full desktop-grade multi-track editing, long-running jobs and hardware encoding are device-dependent and must not be promised universally.
 
-### External-controller compatible
-Any compatible external controller can use the same documented API. The controller may interpret scripts, plan scenes, choose among available capabilities and submit structured commands. XL-VID does not assume the controller is Excel Prime, ChatGPT or a particular provider.
-
-### Human approval and inspectability
-A controller submits a structured plan, not unrestricted shell commands. XL-VID validates it, previews the resulting edit and requires user approval at configured checkpoints before rendering, overwriting files, using paid/external services or making irreversible changes.
-
-### Manual-first
-The user can edit the generated project manually. AI-generated decisions remain inspectable and editable.
-
-### Batch-native
-Folder scanning, job queues, checkpoints, retries, duplicate handling, and reports are foundational capabilities.
-
-### Recipe reuse
-Manual edits and approved story plans can become deterministic, versioned recipes. Inputs and variable mappings are explicitly declared.
-
-### Extensible by contract
-New processing skills, effects, importers/exporters, model adapters, assets and editing styles can be added through documented interfaces and manifests.
-
-### Runtime portability
-The domain model and processing logic remain platform-neutral. Colab, Windows, and Linux differences are handled by runtime and storage adapters.
-
-### Predictable and recoverable
-Operations must be validated, logged, repeatable, cancellable where safe, and recoverable after interruption.
-
-## 4. Out of scope for the core
-
-- Bundled or mandatory AI model/agent.
-- Vendor-specific dependency on Excel Prime, ChatGPT or another AI provider.
-- Unrestricted natural-language-to-shell execution.
-- Silent replacement of user decisions with model-generated decisions.
-- Mandatory cloud AI services.
-- Destructive modification of original media.
-- Assuming every runtime has a GPU or hardware encoder.
-
-## 5. Product success measures
-
-- A user can complete a manual edit without AI.
-- A compatible external controller can submit a structured story plan and obtain a validated, previewable edit.
-- The same API can be used by different authorized controllers without changing the core.
-- A saved edit/story recipe can be applied to multiple compatible inputs.
-- One failed batch item does not stop unrelated items.
-- Interrupted jobs can resume safely from persisted state.
-- A new compatible skill or asset can be installed without changing core modules.
-- XL CLIP and XL EDIT are visually distinct, yet share consistent navigation and project concepts.
+## 7. Success measures
+- A user can create, save, reopen and render a multi-track edit without AI.
+- Video, audio, text and subtitle objects can be edited independently at frame/time precision.
+- XL CLIP can safely process large folders with recovery and auditable reports.
+- Recipes preserve edit intent and declare per-input mappings.
+- Optional models can be installed/removed without breaking core.
+- The same project and API contracts work across authorized controllers and supported runtimes.
