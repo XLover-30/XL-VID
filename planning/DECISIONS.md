@@ -1,49 +1,39 @@
 # XL-VID Architecture Decision Record
 
-This document records decisions established in product discussions. Open technical choices remain open until reviewed.
+This file records accepted product direction and open engineering decisions. Changes require rationale, impact and review.
 
-## Accepted product decisions
-
+## Accepted decisions
 | ID | Decision | Status |
 |---|---|---|
-| D-001 | Product has two primary workspaces: XL CLIP and XL EDIT. | Accepted |
-| D-002 | XL CLIP is for bulk/batch media processing. | Accepted |
-| D-003 | XL EDIT is for manual timeline-based video editing. | Accepted |
-| D-004 | XL EDIT can publish an edit as a reusable recipe for XL CLIP. | Accepted |
-| D-005 | XL CLIP can run previously saved profiles directly. | Accepted |
-| D-006 | XL CLIP and XL EDIT have separate interfaces and a compact top-level switcher. | Accepted |
-| D-007 | Folder scanning supports current-folder and recursive modes. | Accepted |
-| D-008 | Editing styles include built-in presets and custom workflows. | Accepted |
-| D-009 | Skills can be imported by folder and through the UI. | Accepted |
-| D-010 | Core editing/rendering is AI-free; AI is optional and external controllers are supported. | Accepted |
-| D-011 | API is vendor-neutral and designed for external controllers; no built-in agent. | Accepted |
-| D-012 | Colab, Windows, and Linux are target runtimes, subject to capability checks. | Accepted |
-| D-013 | Extension platform distinguishes executable skills, model adapters, model packs and non-executable asset packs. | Accepted |
-| D-014 | Model weights and optional AI dependencies are installed separately and loaded on demand. | Accepted |
-| D-015 | Asset packs can add supported fonts, transitions, effects, animations and templates. | Accepted |
-| D-016 | Recipes and batch runs pin exact versions of required skills, models and assets. | Accepted |
-| D-017 | Third-party executable extensions require explicit approval; non-executable asset packs are treated as data. | Accepted |
-| D-018 | Story/script interpretation can be performed by any compatible external controller; XL-VID consumes a versioned structured Story Edit Plan. | Accepted |
-| D-019 | XL-VID validates, previews and executes supported plan operations; it does not require or bundle an AI model for this workflow. | Accepted |
-| D-020 | External controllers use a vendor-neutral API with scoped permissions, capability discovery and user approval gates. | Accepted |
+| D-001 | Two primary workspaces: XL EDIT timeline editor and XL CLIP batch processor. | Accepted |
+| D-002 | XL EDIT has independent video/audio/text/subtitle/graphic tracks on a frame/time-accurate timeline. | Accepted |
+| D-003 | XL CLIP supports folder processing, profiles, queues, per-file jobs and reports. | Accepted |
+| D-004 | XL EDIT projects/sequences can become versioned recipes for XL CLIP. | Accepted |
+| D-005 | Shared canonical project/timeline/render graph powers UI, API, story plans and recipes. | Accepted |
+| D-006 | Non-destructive editing; originals are never silently modified or overwritten. | Accepted |
+| D-007 | Core editing/rendering is AI-independent; small AI models are optional, modular and user-invoked. | Accepted |
+| D-008 | No embedded autonomous prompt agent or unrestricted natural-language-to-shell execution. | Accepted |
+| D-009 | External controllers use a vendor-neutral, scoped, audited typed API and cannot bypass user approvals. | Accepted |
+| D-010 | Story/script input becomes a versioned structured Story Edit Plan, validated and previewed before render. | Accepted |
+| D-011 | Extension types are distinct: skills, AI adapters, model packs, asset packs, workflows, IO adapters and render backends. | Accepted |
+| D-012 | Model weights and large assets are independently installed, verified and loaded on demand. | Accepted |
+| D-013 | Windows, Linux and Colab are primary runtime targets; Android/Termux is a constrained target with explicit limits. | Accepted |
+| D-014 | Web UI is the primary interface; CLI/notebook launchers share the same application services. | Accepted |
+| D-015 | FFmpeg/FFprobe are primary media backends; project format is renderer-independent. | Accepted |
+| D-016 | Time is stored using rational/frame-based representation, not floating-point seconds as canonical timing. | Accepted |
 
-## Open decisions for planning review
-
-- Web UI framework and whether the initial UI is browser-hosted locally, in Colab, or both.
-- Exact first-release media formats and codec support matrix.
-- Whether XL EDIT MVP targets simple/manual editing first or a broader NLE feature set.
-- Story Edit Plan exact schema details, scene timing rules and shot-to-media mapping strategy.
-- Whether first Story-to-Video release uses only user-provided media or also supports external generated media references.
-- External controller connection mode (local, tunnel or remote) and token/session UX.
-- Recipe mapping rules for different-duration and differently structured source videos.
-- Initial built-in skills and which are core deterministic operations versus optional plugins.
-- Initial model adapter/runtime choices and supported model-pack formats.
-- Extension signing/trust policy and exact process/container isolation mechanism.
-- Asset-pack format and font licensing/registration behavior across runtimes.
-- Job concurrency defaults for Colab and local machines.
-- Project/recipe/manifest migration and backward-compatibility policy.
-- Accessibility, keyboard shortcut, and responsive layout requirements.
-
-## Change policy
-
-A change to an accepted decision must be documented here with the reason, impact, and approval before implementation work relies on it.
+## Open engineering decisions
+- Web framework, UI component system and timeline rendering strategy.
+- Exact project file format and schema migration mechanism.
+- Supported media/codec matrix and licensing/redistribution policy.
+- Preview renderer and proxy/cache format.
+- Audio engine/mixer strategy and supported channel layouts.
+- Color-management, HDR and high-bit-depth support boundary.
+- GPU/hardware encoder discovery and platform-specific backends.
+- Termux package/dependency strategy, storage access and background job limits.
+- API transport/authentication strategy for local, Colab tunnel and remote controller modes.
+- Extension sandbox/signing/trust and package format.
+- Small model families, quantization, licenses and minimum hardware profiles.
+- Multicam synchronization, nested sequence and advanced trim semantics.
+- Collaboration/cloud sync scope, if any; not assumed in initial contract.
+- Keyboard accessibility, localization and mobile interaction details.
