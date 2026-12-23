@@ -1,57 +1,68 @@
 # XL-VID Product and Engineering Roadmap
 
-**Status:** Feature catalogue and sequential work-package plan prepared. Production implementation is gated on Stage 0 approval. This roadmap defines order and exit criteria, not calendar estimates.
+**Status:** Master plan and work-package sequence prepared. Production implementation remains gated on Stage 0 completion and explicit approval. This is an evidence-based delivery order, not a calendar estimate.  
+**Canonical branch:** `main` only; do not create feature branches for this workflow.
 
-## Stage 0 — Technical design freeze
-Use [SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md](SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md) WP-0001 through WP-0011.
-- Freeze repository/dependency and packaging strategy.
-- Define project/sequence/track/media schema, rational timebase, VFR/audio clock policy and migrations.
-- Define typed render graph, preview/render split and parity strategy.
-- Benchmark UI framework and timeline rendering/interaction approaches.
-- Specify runtime adapters, capability/preflight/error/resource/recovery contracts.
-- Review codec/container/filter support and FFmpeg redistribution/licensing.
-- Define extension/API security, permissions and data model.
-**Exit:** documented architecture decisions, prototypes/benchmarks for high-risk choices, test plan and explicit approval.
+The complete execution contract, architecture, DoR/DoD, test strategy, risk register and open-decision checklist live in [MASTER_PRODUCT_AND_DELIVERY_PLAN.md](MASTER_PRODUCT_AND_DELIVERY_PLAN.md).
 
-## Stage 1 — Portable foundation and diagnostics
-WP-0101 to WP-0108: configuration, logs, typed errors, SQLite, runtime/storage adapters, hardware/codec probes, capability evaluator, preflight, resource budgets, worker isolation, recovery and diagnostics UI.
-**Exit:** unsupported CPU/codec, denied permission, low disk/RAM and interrupted worker are detected or safely recovered in tests.
+## Stage 0 — Technical design freeze (WP-0001…WP-0011)
+Freeze repo/dependency/packaging policy; project/sequence/track/media schema and migrations; rational timebase, VFR and audio clock; typed render graph; preview/render separation and parity; UI/timeline prototypes; runtime adapters; capability/preflight/error/resource/recovery contracts; codec/FFmpeg legal and redistribution review; API/extension threat model.
+**Exit:** accepted ADRs, high-risk prototype/benchmark evidence, reference test corpus, risk register and test strategy, plus explicit user approval before production implementation.
 
-## Stage 2 — Responsive shell and XL CLIP vertical slice
-WP-0201 to WP-0207: one responsive web shell, desktop/tablet/mobile layouts, XL EDIT/XL CLIP switcher, folder scan, probe, dry-run, first deterministic operation, persistent per-file queue, output validation and reports.
-**Exit:** one complete batch workflow on desktop; mobile can inspect and control supported jobs; originals remain safe.
+## Stage 1 — Portable foundation and diagnostics (WP-0101…WP-0108)
+Config, structured logs/errors, SQLite/migrations, runtime/storage adapters, CPU/RAM/GPU/disk/codec probes, operation capability evaluator, preflight, resource budgets, isolated workers, cancellation, checkpoint/restart recovery and diagnostics UI.
+**Exit:** automated evidence for unsupported CPU/codec/filter, permission denial, stale probes, low RAM/disk, worker crash, process interruption and safe restart.
 
-## Stage 3 — XL EDIT core vertical slice
-WP-0301 to WP-0308: project save/open, media bins, sequence/track schema, separate video/audio/text/subtitle tracks, frame-accurate timeline tools, preview, undo/redo, autosave/recovery and basic render.
-**Exit:** a user can manually create, save, reopen and render a multi-track edit without AI.
+## Stage 2 — Responsive shell + XL CLIP vertical slice (WP-0201…WP-0207)
+One adaptive web shell; workspace switcher; safe recursive scan; FFprobe; dry-run; first deterministic operation; persistent per-file queue; progress/retry/cancel; output validation and CSV/JSON reports.
+**Exit:** repeatable desktop folder workflow; mobile controls only operations proven on its runtime; originals remain unchanged.
 
-## Stage 4 — Professional NLE foundations
-WP-0401 to WP-0408: professional trims, keyframes, titles/captions, audio mixer, color/LUT/scopes, transitions/masks/chroma key, proxy/cache, render queue and delivery validation.
-**Exit:** core editing tools pass functional, quality and platform tests.
+## Stage 3 — XL EDIT core vertical slice (WP-0301…WP-0308)
+Project create/open/save, media bins, canonical sequence and separate tracks, frame-accurate select/trim/split/move, preview, undo/redo, autosave/recovery and deterministic basic export.
+**Exit:** manual multi-track project save/reopen/render passes frame/timecode, audio sync and recovery corpus.
 
-## Stage 5 — Advanced desktop and mobile pro workflows
-WP-0501 to WP-0507: nested/compound sequences, multicam, stabilization/tracking/optical flow, advanced audio/color research, mobile touch timeline, speed ramps, keyframes, masks and project handoff.
-**Exit:** each feature has an operation-level capability check and a tested fallback or clear unsupported state.
+## Stage 4 — Professional NLE foundations (WP-0401…WP-0408)
+Professional trim modes, keyframe curves, titles/captions, audio mixer, color/LUT/scopes, transitions/masks/chroma key, proxies/cache/relink, render queue and delivery checks.
+**Exit:** functional, quality, preview/render parity and platform tests pass for each declared supported operation.
 
-## Stage 6 — Recipe bridge and XL CLIP maturity
-WP-0601 to WP-0605: export recipes from EDIT, dependency pinning, role mapping, per-file variables, advanced checkpoints/retry and optional watch folders.
-**Exit:** a saved EDIT recipe processes compatible folders repeatably with validated outputs.
+## Stage 5 — Advanced desktop/mobile pro workflows (WP-0501…WP-0507)
+Nested/compound sequences, multicam, stabilization/tracking/optical flow research, advanced audio/color, touch timeline, mobile keyframes/speed ramps/masks and project handoff.
+**Exit:** each feature has device/runtime capability evidence, resource benchmark, fallback and limitations.
 
-## Stage 7 — Extensions and optional AI
-WP-0701 to WP-0705: skills, asset packs, model adapters/packs, optional speech/caption/VAD/scene/reframe tasks, isolation and lifecycle.
-**Exit:** AI/extensions can be removed without breaking core; every model task is user-invoked and preflighted.
+## Stage 6 — Recipe bridge + XL CLIP maturity (WP-0601…WP-0605)
+Versioned recipe export/import, role mapping, variables, pinned dependencies, checkpoint/retry/resume and explicit opt-in watch folders.
+**Exit:** repeatable recipe processing against a representative mixed-media corpus with validated outputs and reports.
 
-## Stage 8 — Story plans and external integrations
-WP-0801 to WP-0804: Story Edit Plan, storyboard review, generated-asset provenance, typed controller API and optional cloud collaboration feasibility.
-**Exit:** user-approved plans become editable projects; controllers cannot bypass permissions or validation.
+## Stage 7 — Extensions and optional AI (WP-0701…WP-0705)
+Skill registry, asset packs, model adapters/packs, optional transcription/captions/VAD/scene/reframe tasks, trust lifecycle and isolation.
+**Exit:** optional components can be removed without affecting core; all AI work is explicitly invoked, preflighted and user-reviewed.
 
-## Stage 9 — Release hardening
-WP-0901 to WP-0905: Windows/Linux packaging, Colab setup, constrained Termux support, responsive/accessibility tests, codec/license/security/performance audits, crash/OOM/disk-full/session-loss tests and release docs.
-**Exit:** published support matrix matches tested capabilities and recovery evidence.
+## Stage 8 — Story plans and integrations (WP-0801…WP-0804)
+Structured Story Edit Plan, storyboard review, generated-asset provenance, scoped typed controller API and cloud-collaboration feasibility only.
+**Exit:** approved plan becomes editable project; controllers cannot bypass permissions, capability, resource or consent gates.
 
-## Dependency and governance rules
-- Feature IDs live in [FEATURE_CATALOGUE_AND_BENCHMARK.md](FEATURE_CATALOGUE_AND_BENCHMARK.md); work package IDs live in [SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md](SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md).
-- One package at a time: implement → test → review → document → checkpoint → accept.
-- No phase is complete based on mock UI or a successful demo alone.
-- Deferred P2/P3 features remain visible and are not silently removed.
-- No production code before Stage 0 decisions and explicit approval.
+## Stage 9 — Release hardening (WP-0901…WP-0905)
+Windows/Linux packaging, Colab setup, constrained Termux, responsive/accessibility suite, codec/license/security/performance audit, crash/OOM/disk-full/session-loss tests and docs.
+**Exit:** clean-install reproducibility and release evidence match published support matrix.
+
+## Mandatory delivery gates
+
+A work package progresses only through:
+1. **Ready:** DoR complete; upstream contracts accepted; scope, tests, risks and rollback documented.
+2. **Approved:** explicit approval for the current implementation package; no approval inferred from planning.
+3. **Implemented:** only the current package scope is changed.
+4. **Verified:** tests and failure cases pass on the declared platform/runtime matrix.
+5. **Reviewed:** security, data safety, licensing, performance and docs checked.
+6. **Accepted:** evidence recorded; feature IDs and package status updated; checkpoint committed to `main`.
+7. **Next:** only then begin the next package.
+
+No mock UI, partial demo, unverified export or planning document is implementation evidence. Do not mark shipped without source changes, automated tests, documentation and platform proof.
+
+## Sequencing rules
+
+- Feature IDs are owned by [FEATURE_CATALOGUE_AND_BENCHMARK.md](FEATURE_CATALOGUE_AND_BENCHMARK.md); WP IDs by [SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md](SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md).
+- Strictly one package at a time; dependency order is mandatory.
+- Keep deferred P2/P3 and research tasks visible.
+- No production code before Stage 0 design freeze and explicit approval.
+- Use only `main`; do not create another branch.
+- A release must never claim to prevent OS OOM termination; implement best-effort resource supervision and recovery.
