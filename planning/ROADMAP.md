@@ -7,10 +7,11 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 ## Phase 0 — Planning and product decisions
 - Confirm XL CLIP and XL EDIT scope and separate UX.
 - Confirm edit-to-recipe-to-batch workflow.
-- Finalize project, recipe, skill, workflow, and job data contracts.
+- Finalize project, recipe, skill, model adapter/model pack, asset pack, workflow and job data contracts.
+- Define extension discovery, installation, update, rollback, trust and compatibility lifecycle.
 - Select initial UI framework and deployment model.
 - Define supported media formats and minimum runtime targets.
-- Review licensing and packaging constraints.
+- Review licensing, model/asset distribution and packaging constraints.
 **Exit:** planning documents reviewed and approved; unresolved decisions recorded.
 
 ## Phase 1 — Foundation
@@ -19,7 +20,8 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Runtime and storage adapters.
 - Media probing/import and project persistence.
 - Hardware/encoder capability detection.
-**Exit:** create/open/save a portable project; probe supported media on target runtimes.
+- Extension manifest schema, registry and capability discovery (initially for built-in extensions).
+**Exit:** create/open/save a portable project; probe supported media on target runtimes; list registered capabilities.
 
 ## Phase 2 — XL CLIP batch foundation
 - Current-folder and recursive scanner.
@@ -35,6 +37,7 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - FFmpeg backend and export profiles.
 - Output validation and atomic finalization.
 - Resource-aware scheduling.
+- Typed render nodes for transitions, effects, fonts and overlays.
 **Exit:** deterministic render from a saved processing graph with validation and reproducible settings.
 
 ## Phase 4 — XL EDIT manual MVP
@@ -48,28 +51,32 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Save project/sequence as Edit Recipe.
 - Fixed vs variable parameter model.
 - Input role mapping and recipe validation.
+- Skill and asset dependency resolution.
 - Send to XL CLIP handoff.
-**Exit:** an edit made in XL EDIT can be validated and applied to compatible media in XL CLIP.
+**Exit:** an edit made in XL EDIT can be validated and applied to compatible media in XL CLIP with pinned dependencies.
 
-## Phase 6 — Skills and Styles
+## Phase 6 — Extension platform and Styles
 - Skill interface, registry, manifest validator.
 - Folder and UI import flows.
+- Extension lifecycle and compatibility manager.
 - Built-in deterministic skills.
 - Style preset and custom workflow editor.
-- Version pinning and compatibility validation.
-**Exit:** install a compatible test skill and run a saved workflow in XL CLIP.
+- Version pinning and dependency validation.
+- Safe handling of non-executable asset packs.
+**Exit:** install a compatible test skill and asset pack, then run a saved workflow in XL CLIP.
 
-## Phase 7 — Optional AI utilities
-- Audio separation plugin.
-- Lyrics/transcription plugin.
-- Caption suggestion plugin.
-- Explicit review/accept workflow.
-**Exit:** AI utilities can be disabled/uninstalled without affecting core editing or non-AI batch workflows.
+## Phase 7 — Optional model integrations
+- Model adapter/provider interface and model pack format.
+- On-demand model installation, integrity checks and resource checks.
+- First optional integrations: speech recognition/transcription, voice generation, caption generation/suggestions.
+- Explicit review/accept workflow for model outputs.
+**Exit:** install or remove an optional model pack without affecting core editing or non-AI batch workflows.
 
 ## Phase 8 — Web UI polish and API
 - Distinct XL CLIP and XL EDIT interfaces.
 - Compact workspace switcher.
-- FastAPI command surface.
+- Extension/model/asset manager UI.
+- FastAPI command surface and capability discovery.
 - Job progress/status and API authentication.
 - Responsive, accessible UI refinement.
 **Exit:** UI and API use the same application services and satisfy UX acceptance criteria.
@@ -77,11 +84,11 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 ## Phase 9 — Runtime validation and release preparation
 - Colab, Windows, and Linux compatibility tests.
 - Packaging, dependency lock, installation docs.
-- Performance and memory tests.
-- Security review of plugin and filesystem boundaries.
+- Performance, storage and memory tests for optional models.
+- Security review of plugin, model and filesystem boundaries.
 - User documentation and release checklist.
 **Exit:** release candidate meets the agreed support matrix.
 
 ## Scope control
 
-Do not add autonomous AI editing, prompt-driven creative decisions, or mandatory AI dependencies during these phases. New requests must be classified as core editing, batch, skill/plugin, style/workflow, UI, API, or runtime work.
+Do not add autonomous AI editing, prompt-driven creative decisions, or mandatory AI dependencies during these phases. New requests must be classified as core editing, batch, skill, model integration, asset pack, style/workflow, UI, API, or runtime work.
