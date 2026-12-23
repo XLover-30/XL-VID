@@ -13,7 +13,7 @@ def command_version(command: str) -> str:
     executable = shutil.which(command)
     if executable is None:
         return "MISSING"
-    args = [executable, "-version"] if command in {"ffmpeg", "ffprobe"} else [executable, "--query-gpu"]
+    args = [executable, "-version"] if command in {"ffmpeg", "ffprobe"} else [executable]
     try:
         result = subprocess.run(args, capture_output=True, text=True, timeout=8, check=False)
     except (OSError, subprocess.TimeoutExpired):
