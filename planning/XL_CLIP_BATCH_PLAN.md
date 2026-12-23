@@ -1,95 +1,30 @@
-# XL CLIP — Batch Processing Plan
+# XL CLIP — Media Processing and Batch Workspace
 
 ## 1. Purpose
+XL CLIP is a dedicated processing control room for applying deterministic operations, profiles and reusable recipes to one or many media files. It is not the timeline editor.
 
-XL CLIP processes selected audio/video media using a previously saved processing profile or Edit Recipe. It is optimized for repeatability, bulk operation, monitoring, and recovery.
+## 2. Media operations
+Provide typed, validated operations where supported: transcode/re-encode, remux, trim by timestamp, extract audio, convert audio, normalize loudness, resize, crop, pad, change aspect ratio, rotate, change frame rate, create proxy, image-sequence handling, watermark/overlay, subtitle mux/burn, metadata inspection and checksum verification. Additional skills can register new operations. Never imply support for an operation that the active backend cannot perform.
 
-## 2. Folder scanning
+## 3. Scan and setup
+- Source folder, output folder, current-folder or recursive scan.
+- File-type/extension filters, include/exclude patterns, hidden-file policy and max file/size guards.
+- Avoid scanning nested output folders; enforce allowed roots and safe path resolution.
+- Probe metadata, detect unsupported/corrupt files, compute fingerprints and preview discovered files.
+- Select operation profile or immutable recipe version; configure parameters, naming, preserve-folder-structure and collision policy.
+- Dry-run shows per-file planned operation, mapping, expected outputs and blockers before execution.
 
-Support both modes:
-- **Current folder only** — scan files directly inside the selected folder.
-- **Recursive** — scan the selected folder and all subfolders.
+## 4. Queue and recovery
+Each file is an independent job with states such as DISCOVERED, VALIDATING, READY, QUEUED, RUNNING, VERIFYING, COMPLETED, FAILED, SKIPPED, RETRY_WAITING, PAUSED and CANCELLED. Persist all state transitions, progress, logs, input fingerprint, recipe/dependency versions, output metadata and checkpoint data. Support bounded retry, resume, pause/cancel at safe boundaries, skip-existing and explicit fail-fast mode. One failure does not stop unrelated jobs by default.
 
-Allow filters for supported media type (video, audio, image where supported), extensions, include/exclude patterns, and hidden/system files. Prevent accidental scanning of the output folder when it is nested inside the source folder.
+## 5. Resource-aware execution
+Detect CPU, RAM, GPU, VRAM, disk, codec and hardware-encoder capabilities separately from AI inference capability. Provide conservative concurrency defaults, per-operation resource profiles, sequential fallback and user-configurable limits. Colab session loss/ephemeral disk, Windows file locks, Linux permissions and Android process limits must be accounted for.
 
-## 3. Batch setup
+## 6. Output integrity
+Never modify original inputs. Support skip, unique suffix, explicit replace and versioned output policies. Use temporary outputs and atomic finalization where supported. Verify output existence, size, stream readability, duration/resolution/codec and requested operation. Record warnings and validation status.
 
-Required inputs:
-- Source folder.
-- Output folder.
-- Scan mode.
-- Supported media filters.
-- Recipe/profile and immutable version.
-- Export profile.
-- Collision/overwrite policy.
+## 7. Reporting
+Show discovered/supported/queued/completed/failed/skipped/cancelled counts, per-file progress, duration, elapsed time, throughput, logs, error category, output path and validation. Export CSV/JSON reports. Provide retry, reveal/open output and diagnostic actions.
 
-Optional inputs:
-- Include/exclude patterns.
-- Maximum file count or size guard.
-- Preserve folder structure.
-- Filename template.
-- Skip already completed outputs.
-- Retry failed jobs.
-- Resource/concurrency limit.
-
-## 4. Scan and preflight
-
-For each discovered file:
-1. Resolve canonical path.
-2. Probe media streams and metadata.
-3. Classify as supported/unsupported.
-4. Compute an input fingerprint (initially size + modification time; optionally content hash).
-5. Check output collision and prior job history.
-6. Validate recipe compatibility.
-7. Record skip/reject reasons.
-
-The scan must be previewable before the user starts the batch.
-
-## 5. Job queue and lifecycle
-
-Suggested states:
-DISCOVERED → VALIDATING → READY → QUEUED → RUNNING → VERIFYING → COMPLETED
-
-Additional states:
-SKIPPED, FAILED, RETRY_WAITING, CANCEL_REQUESTED, CANCELLED, PAUSED.
-
-Each file is an independent job. One failure must not stop unrelated jobs unless the user selected fail-fast behavior.
-
-## 6. Reliability
-
-- Persist jobs and state transitions.
-- Resume after process/runtime restart where checkpoints permit.
-- Retry transient failures with bounded attempts and backoff.
-- Do not retry deterministic validation errors endlessly.
-- Support pause/cancel with safe boundaries.
-- Verify output existence, non-zero size, readable streams, expected duration/resolution/codec where applicable.
-- Use atomic output finalization (temporary output then rename) where supported.
-- Store per-file logs and a batch summary report.
-
-## 7. Duplicate and overwrite policies
-
-Provide explicit policies:
-- Skip if a valid matching output already exists.
-- Replace only after user confirmation or explicit policy.
-- Create a uniquely suffixed output.
-- Reprocess when input fingerprint or recipe version changes.
-
-Never silently overwrite source files. Source and output roots must be checked for unsafe overlap.
-
-## 8. Resource scheduling
-
-Limit concurrent jobs according to detected CPU, RAM, GPU, VRAM, storage, and encoder capabilities. Defaults should be conservative and adjustable. CPU/GPU inference and hardware video encoding are separate capabilities.
-
-Batch concurrency must account for memory-intensive skills and render backends. A single-file sequential mode must always be available for constrained Colab sessions.
-
-## 9. Reporting
-
-Show total discovered, supported, queued, completed, failed, skipped, cancelled; per-file progress and elapsed time; error category; output path and validation status; retry/open-output actions; exportable CSV/JSON report.
-
-## 10. Direct and XL EDIT-originated runs
-
-XL CLIP supports:
-- Direct selection of an existing recipe/profile.
-- Opening with a recipe passed from XL EDIT via **Send to XL CLIP**.
-
-The selected recipe version is pinned for the batch so later edits to the recipe do not alter a running batch.
+## 8. Recipe integration
+XL CLIP can run built-in profiles directly or recipes authored in XL EDIT/story workflow. Pin exact recipe, skill, model-adapter, model-pack and asset-pack versions for every run. Mapping rules must define primary video, optional secondary clips, audio, logo, captions and other roles; ambiguous mapping blocks or requests user input.
