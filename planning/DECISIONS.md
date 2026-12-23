@@ -24,6 +24,10 @@ This file records accepted product direction and open engineering decisions. Cha
 | D-017 | Every expensive operation uses capability-aware preflight and structured error reporting. | Accepted |
 | D-018 | Resource supervision uses admission control, staged degradation, checkpointing and restart recovery; OS-level OOM interception is not guaranteed. | Accepted |
 | D-019 | Feature availability is evaluated per runtime, operation, backend, input and parameters—not by platform label alone. | Accepted |
+| D-020 | Professional desktop and mobile feature ambitions are maintained in a stable ID-based catalogue, separate from implementation status. | Accepted |
+| D-021 | Delivery proceeds through sequential work packages with acceptance gates; deferred advanced features remain visible in the backlog. | Accepted |
+| D-022 | Mobile uses the same canonical project and editing services with adaptive touch UI; no separate mobile project format. | Accepted |
+| D-023 | XL-VID targets original feature implementations and properly licensed assets, not copying proprietary paid software content. | Accepted |
 
 ## Open engineering decisions
 - Web framework, UI component system and timeline rendering strategy.
