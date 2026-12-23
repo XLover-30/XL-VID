@@ -1,98 +1,57 @@
-# XL-VID Development Roadmap
+# XL-VID Product and Engineering Roadmap
 
-**Current status: Planning. No implementation phase is authorized yet.**
+**Status: Planning baseline. No implementation has started or been authorized.** This roadmap describes the complete intended product capability, with dependency-ordered engineering releases. Release boundaries organize delivery; they do not remove any capability from the product vision.
 
-The roadmap is dependency-driven. Each phase has an exit gate; later work should not begin until the relevant contracts and tests are accepted.
+## Workstream A — Product contracts and foundations
+- Finalize project/timeline/timebase schema, media references, effect graph, recipe and Story Edit Plan.
+- Define runtime capability contract, storage adapters, extension manifests, API schemas and security model.
+- Establish tests, logging, migrations, packaging and build matrix.
+**Exit:** portable project can be created, validated, saved and reopened; runtimes report capabilities accurately.
 
-## Phase 0 — Planning and product decisions
-- Confirm XL CLIP and XL EDIT scope and separate UX.
-- Confirm edit-to-recipe-to-batch workflow.
-- Define Story Edit Plan schema and Story-to-Video review/approval flow.
-- Finalize external-controller API, authentication, permissions and capability discovery.
-- Finalize project, recipe, skill, model adapter/model pack, asset pack, workflow and job data contracts.
-- Define extension discovery, installation, update, rollback, trust and compatibility lifecycle.
-- Select initial UI framework and deployment model.
-- Review licensing, model/asset distribution and packaging constraints.
-**Exit:** planning documents reviewed and approved; unresolved decisions recorded.
+## Workstream B — XL EDIT core
+- Media ingest/probing, bins, preview, thumbnails and waveforms.
+- Multi-track timestamp/frame-accurate timeline with separate video/audio/text/subtitle/graphic tracks.
+- Core clip editing, transforms, basic effects/transitions, audio controls, titles/subtitles.
+- Non-destructive save/open, undo/redo, autosave/recovery and basic export.
+**Exit:** user can manually create, save, reopen and render a multi-track edit without AI.
 
-## Phase 1 — Foundation
-- Python package and configuration system.
-- Logging, error model, typed schemas.
-- Runtime and storage adapters.
-- Media probing/import and project persistence.
-- Hardware/encoder capability detection.
-- Extension manifest schema, registry and capability discovery.
-- Versioned API foundation and capability endpoint.
-**Exit:** create/open/save a portable project; probe supported media; API client can discover registered capabilities.
+## Workstream C — Professional editing depth
+- Advanced trim modes, nested sequences, grouping, multicam/sync, proxy/cache, markers and keyboard customization.
+- Keyframe curves, compositing/masks/keying, stabilization/tracking where backend permits.
+- Color controls/scopes/LUT workflow and expanded audio mixer/effects.
+- Render queue, delivery presets, metadata and robust export validation.
+**Exit:** documented feature matrix is implemented or explicitly marked backend/platform-dependent.
 
-## Phase 2 — XL CLIP batch foundation
-- Current-folder and recursive scanner.
-- File classification and scan preview.
-- Persistent job queue and state machine.
-- Output naming/collision policies.
-- Checkpoint, retry, resume, cancellation.
-- Per-file logs and batch reports.
-**Exit:** reliably batch-process a test set and recover from interruption.
+## Workstream D — XL CLIP processing
+- Folder scanner, media classification, profiles, typed operations, dry-run and mapping preview.
+- Persistent job queue, independent jobs, concurrency controls, retry/resume/checkpoint and reports.
+- Output collision, atomic finalization and validation.
+**Exit:** batch suite recovers from interruption and processes mixed supported media safely.
 
-## Phase 3 — Rendering and export foundation
-- Internal render graph.
-- FFmpeg backend and export profiles.
-- Output validation and atomic finalization.
-- Resource-aware scheduling.
-- Typed render nodes for transitions, effects, fonts and overlays.
-**Exit:** deterministic render from a saved processing graph.
+## Workstream E — Recipe and workflow bridge
+- Publish XL EDIT sequences as versioned recipes with fixed/variable parameters and role mapping.
+- Validate dependencies, map input media and send recipe to XL CLIP.
+- Reusable styles and workflow presets.
+**Exit:** compatible recipe applies to multiple inputs with pinned dependencies.
 
-## Phase 4 — XL EDIT manual MVP
-- Media library, preview, tracks, clips, trim/split/move.
-- Audio controls and basic text overlays.
-- Basic transitions/effects and undo/redo.
-- Non-destructive project save/load.
-**Exit:** user can manually create, save, reopen, and render a simple edit without AI.
+## Workstream F — Extension and optional AI ecosystem
+- Skill/operation and backend contracts; asset packs; extension manager.
+- Optional model adapters and independently installed model packs.
+- User-invoked speech-to-text, VAD/silence/scene detection, subtitle alignment and smart reframing where models fit target hardware.
+- Permissions, integrity, license, compatibility, on-demand loading and rollback.
+**Exit:** adding/removing an optional model or skill does not break ordinary editing.
 
-## Phase 5 — Recipe bridge
-- Save project/sequence as Edit Recipe.
-- Fixed vs variable parameter model.
-- Input role mapping and recipe validation.
-- Skill and asset dependency resolution.
-- Send to XL CLIP handoff.
-**Exit:** a manual edit can be validated and applied to compatible media with pinned dependencies.
+## Workstream G — Story-to-Video and controller API
+- Versioned Story Edit Plan schema, storyboard and timeline preview.
+- Typed project/timeline/batch/render APIs, auth/scopes, audit and reference SDK.
+- Validate with mock and multiple controller clients.
+**Exit:** user can approve a script-derived plan and render an editable project without a bundled AI model.
 
-## Phase 6 — Extension platform and Styles
-- Skill interface, registry, manifest validator.
-- Folder and UI import flows.
-- Extension lifecycle and compatibility manager.
-- Built-in deterministic skills.
-- Style preset and custom workflow editor.
-- Version pinning and dependency validation.
-- Safe handling of non-executable asset packs.
-**Exit:** install a compatible test skill and asset pack, then run a saved workflow.
+## Workstream H — Cross-platform delivery
+- Windows/Linux local server, Google Colab launcher/notebook, Android Termux CLI/backend and responsive browser access.
+- Runtime-specific dependencies, codecs, storage permissions, background process behavior and capability reporting.
+- Packaging, documentation, performance/security regression matrix.
+**Exit:** published support matrix distinguishes fully supported, limited and unsupported features per runtime/device.
 
-## Phase 7 — External Controller and Story-to-Video
-- Publish Story Edit Plan JSON schema and API/OpenAPI contract.
-- Capability discovery and controller authentication/permissions.
-- Story plan validation, storyboard/scene list and timeline preview.
-- Convert approved plans into ordinary XL-VID project/timeline/render graph.
-- Render, job monitoring, output retrieval and save-as-recipe flow.
-- Reference client/SDK for external controllers; validate with a mock controller first.
-**Exit:** a separate controller can submit a script-derived structured plan, preview it, obtain approval and render a video without any AI model bundled in XL-VID.
-
-## Phase 8 — Optional model integrations
-- Model adapter/provider interface and model pack format.
-- On-demand model installation, integrity checks and resource checks.
-- Optional speech recognition/transcription, voice generation and caption generation.
-- Explicit review/accept workflow for model outputs.
-**Exit:** optional model packs can be installed/removed without affecting core editing or non-AI workflows.
-
-## Phase 9 — Web UI polish and runtime validation
-- Distinct XL CLIP and XL EDIT interfaces.
-- Compact workspace switcher and Storyboard/Plan Review UI.
-- Extension/model/asset manager UI.
-- Colab, Windows, and Linux compatibility tests.
-- Packaging, dependency lock, installation docs.
-- Performance, storage and memory tests.
-- Security review of plugin, controller and filesystem boundaries.
-**Exit:** release candidate meets the agreed support matrix.
-
-## Scope control
-
-Do not add autonomous AI editing, prompt-driven creative decisions inside the core, or mandatory AI dependencies. New work must be classified as core editing, batch, story-plan/API, external controller, skill, model integration, asset pack, style/workflow, UI, or runtime work.
+## Release governance
+Every workstream has design review, tests, migration notes, docs and acceptance sign-off. No implementation begins until the planning baseline and open technical decisions are approved. Feature completeness is measured against the feature matrix, not against a marketing claim of parity with commercial NLEs.
