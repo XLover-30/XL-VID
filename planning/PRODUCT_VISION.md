@@ -5,54 +5,42 @@ XL-VID is a modular video-editing and media-processing platform with two first-c
 
 | Workspace | Purpose | Main interaction |
 |---|---|---|
-| **XL EDIT** | Detailed manual video editing | Frame/time-accurate multi-track timeline, preview and inspector |
-| **XL CLIP** | Processing and batch automation | Folder scan, processing profile, job queue and reports |
+| **XL EDIT** | Professional manual video editing | Frame-accurate multi-track timeline, preview and inspector |
+| **XL CLIP** | Processing and batch automation | Folder scan, profile/recipe, persistent job queue and reports |
 
-Supporting capabilities include reusable edit recipes, optional small AI utilities, story/script planning, extensible effects/assets/models, and a vendor-neutral external-controller API. XL-VID is user-directed software, not an autonomous prompt-driven editor.
+The product targets a broad professional feature catalogue informed by desktop NLEs and advanced paid mobile editors. This is a staged capability roadmap, not a promise of immediate parity. It will build original editing tools and use user-owned or properly licensed assets; proprietary templates, stock media, fonts, model weights and subscription services will not be copied.
 
 ## 2. XL EDIT
-A non-linear editor with independently editable tracks and objects:
-- Video, audio, text/title, subtitle, image/graphic, overlay and adjustment/effect tracks.
-- Timestamp/timecode and frame-accurate timeline, snapping, zoom, markers, ranges and playhead.
-- Clip trim, split, move, ripple/roll/slip/slide operations where supported.
-- Multi-track compositing, transitions, keyframes and effect stacks.
-- Preview monitor, source monitor, media bins, inspector and timeline.
-- Audio mixing, color correction, captions, titles, graphics and export.
-- Non-destructive project save, autosave, undo/redo, recovery and relinking.
+A non-linear editor with independently editable video, audio, text/title, subtitle, image/graphic, overlay and adjustment/effect tracks. Its long-term feature scope includes media bins and metadata, frame/time-accurate trims, nested and multicam sequences, proxy workflows, keyframes, motion/effects, masks/chroma key, titles/captions, color/LUT/scopes, audio mixing, preview, export, autosave and recovery. The full ID-based inventory is in FEATURE_CATALOGUE_AND_BENCHMARK.md.
 
 ## 3. XL CLIP
-A separate processing workspace for:
-- Current-folder and recursive scanning; media filters and safe source/output rules.
-- One-file and multi-file jobs, profiles, recipes, mapping and dry-run previews.
-- Transcode, remux, resize, crop, trim, extract audio, normalize audio, watermark, subtitle burn/mux and other registered deterministic operations.
-- Persistent queues, per-file progress, concurrency/resource limits, retries, checkpoints, resume, skip, cancellation and reports.
-- Processing outputs never silently overwrite source files.
+A separate batch-processing workspace for current-folder/recursive scanning, media probing, profiles/recipes, dry-run mapping, transcode/remux/trim/resize/crop/audio operations, persistent per-file jobs, bounded concurrency, checkpoints, retry/resume, output verification and reports.
 
-## 4. Shared user journeys
-**Edit-to-batch:** create an edit in XL EDIT → validate and save a versioned recipe → map input roles/variables → send to XL CLIP → preview mappings → process folder → inspect report.
+## 4. Responsive product
+One Web UI adapts to desktop, tablet and mobile. Desktop receives the full dockable editor and batch control room; tablet uses collapsible panels and touch-adapted controls; mobile prioritizes project review, supported editing tools, compact multi-track workflows and batch-job monitoring. The same project format and application services are used across layouts. Backend/device capability, not viewport alone, decides whether an operation can run.
 
-**Story-to-Video:** user supplies a script → optional external AI/controller or human creates a structured scene plan → XL-VID validates media/capabilities → user reviews storyboard/timeline → project is created and rendered → project remains editable in XL EDIT.
+## 5. Shared journeys
+**Edit-to-batch:** create an edit → save a versioned recipe → map input roles → dry-run → process a folder → inspect report.
 
-**AI-assisted editing:** user explicitly invokes an installed small model for transcription, subtitle timing, scene detection, silence detection, speech cleanup, smart reframing or similar supported tasks. Results are proposals/assets; the user reviews and accepts them.
+**Story-to-Video:** create/receive a structured scene plan → validate assets and capabilities → review storyboard/timeline → approve → create editable project and render.
 
-## 5. Product principles
-- **Manual control:** all creative decisions are inspectable and editable.
-- **AI optionality:** no AI dependency for ordinary editing, processing or rendering. Small models are optional extensions, loaded on demand.
-- **Deterministic execution:** a validated project/recipe produces predictable render operations with recorded versions/settings.
-- **One canonical project model:** UI, API, recipes and story plans operate on shared typed domain services.
-- **Non-destructive editing:** source files remain unchanged; edits are stored as project instructions and rendered to new outputs.
-- **Professional workflow depth:** prioritize timeline precision, media management, audio, color, effects, export, reliability and accessibility.
-- **Extensible by contract:** new skills, adapters, models, assets, styles and backends do not require rewriting core.
-- **Portability with honest capability reporting:** runtime adapters isolate platform differences; unsupported features are clearly disabled/reported.
-- **Safe user authority:** no arbitrary shell execution, silent external uploads, unapproved paid services or destructive overwrite.
+**AI assistance:** explicitly invoke an installed optional model for transcription, captions, scene/silence detection, denoise or reframing; review and accept proposals before project mutation.
 
-## 6. Platform targets
-Windows and Linux desktop/local server, Google Colab notebook runtime, and Android via Termux are supported through adapters. The same repository and project format should be usable where dependencies permit. On Android, the intended baseline is CLI/backend and responsive browser access; full desktop-grade multi-track editing, long-running jobs and hardware encoding are device-dependent and must not be promised universally.
+## 6. Product principles
+- Manual control and inspectable decisions.
+- Core editing, batch processing and rendering work without AI.
+- Deterministic, versioned projects and recipes.
+- Non-destructive media handling and reliable recovery.
+- Extensible skills, backends, models, assets and workflows.
+- Capability-aware UX with honest unsupported/limited messages.
+- No arbitrary shell execution, silent uploads, unapproved paid services or destructive overwrite.
 
-## 7. Success measures
-- A user can create, save, reopen and render a multi-track edit without AI.
-- Video, audio, text and subtitle objects can be edited independently at frame/time precision.
-- XL CLIP can safely process large folders with recovery and auditable reports.
-- Recipes preserve edit intent and declare per-input mappings.
-- Optional models can be installed/removed without breaking core.
-- The same project and API contracts work across authorized controllers and supported runtimes.
+## 7. Platform targets
+Windows and Linux desktop/local runtime, Google Colab notebook runtime, and Android/Termux constrained runtime. One repository and portable project format; platform-specific storage, process, codec and hardware adapters. Full desktop NLE parity on phones is not promised.
+
+## 8. Success measures
+- Create, save, reopen and render a multi-track project without AI.
+- Independently edit video/audio/text/subtitle objects with accurate timing.
+- Safely process folders through XL CLIP with recovery and reports.
+- Apply pinned EDIT recipes consistently to compatible media.
+- Use the same project and validation contracts across supported runtimes.
