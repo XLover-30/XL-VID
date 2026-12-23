@@ -31,11 +31,12 @@ def test_unsupported_rounding_rejected() -> None:
 
 def test_timebase_frame_conversion_and_alignment() -> None:
     rate = FrameRate(30000, 1001)
-    clock = Timebase(Fraction(30000, 1001))
-    assert clock.frames_to_ticks(300, rate) == 300
-    assert clock.ticks_to_frames(300, rate) == 300
+    # Two ticks per frame: an odd tick is not frame-aligned.
+    clock = Timebase(Fraction(60000, 1001))
+    assert clock.frames_to_ticks(300, rate) == 600
+    assert clock.ticks_to_frames(600, rate) == 300
     with pytest.raises(ValueError):
-        clock.ticks_to_frames(1, rate)
+        clock.ticks_to_frames(599, rate)
 
 
 def test_timebase_rejects_unrepresentable_frame_duration() -> None:
