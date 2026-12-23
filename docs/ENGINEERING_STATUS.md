@@ -17,7 +17,7 @@
 
 **Branch:** `work/colab-runtime-wp02`
 
-### Delivered in this branch (pending CI)
+### Delivered
 - Platform-neutral runtime profile and explicit Colab detection markers.
 - Colab path policy: data/cache remain under ephemeral `/content`; outputs are ephemeral unless an already-mounted Drive root is explicitly supplied.
 - Directory preparation helper; no automatic Drive mount.
@@ -25,10 +25,11 @@
 - Colab quickstart and runtime path tests.
 
 ### Validation status
-- [ ] New Windows/Linux CI matrix passes for WP-0102.
-- [ ] Fresh Colab CPU runtime clone/install/test smoke test.
-- [ ] Optional GPU runtime preflight reviewed; no encoder compatibility claim.
+- [x] Windows CI passed — job 158493988152, workflow run [51306378581](https://github.com/XLover-30/XL-VID/actions/runs/51306378581).
+- [x] Ubuntu CI passed — job 158493988601, workflow run [51306378581](https://github.com/XLover-30/XL-VID/actions/runs/51306378581).
+- [ ] Fresh Colab CPU runtime clone/install/preflight/test smoke test.
 - [ ] Explicit Drive mount and path policy manually verified in Colab.
+- [ ] Optional GPU preflight reviewed if a GPU runtime is available; no encoder compatibility claim.
 
 ### Not implemented
 - FFmpeg/FFprobe media execution, codec/filter compatibility probes.
@@ -37,4 +38,4 @@
 - Media ingest, render graph, NLE UI, XL EDIT or XL CLIP workflows.
 
 ### Gate
-Do not start the next package until CI and the Colab smoke-test evidence are recorded. Colab session loss and OS OOM termination cannot be prevented reliably; only best-effort detection/recovery can be designed.
+WP-0103 is blocked until the fresh Colab CPU smoke test and explicit storage-policy check are recorded. Colab session loss and OS OOM termination cannot be prevented reliably; only best-effort detection/recovery can be designed.
