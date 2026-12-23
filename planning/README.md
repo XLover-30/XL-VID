@@ -1,45 +1,40 @@
-# XL-VID — Planning Hub
+# XL-VID — Product & Engineering Plan
 
-**Status:** Planning only — implementation has not started.
+**Status:** Comprehensive planning baseline; implementation has not started.
 
-XL-VID is a modular, AI-neutral media production platform with two primary workspaces and a structured automation interface:
+XL-VID is a modular, cross-platform video production suite with two distinct workspaces:
+- **XL EDIT:** a professional-style, timestamp-accurate, multi-track non-linear editor for video, audio, text, subtitles, graphics, effects and color.
+- **XL CLIP:** a high-throughput processing and batch workspace for folders of video/audio/image media, profiles and reusable recipes.
 
-- **XL EDIT** — manual editing workspace. The user edits a representative video/project and controls creative decisions.
-- **XL CLIP** — batch-processing workspace. The user selects a saved processing system or sends a reusable recipe from XL EDIT, then applies it to a folder of media.
-- **Story-to-Video workflow** — an external AI or human supplies a story/script and structured edit plan; XL-VID validates, previews, assembles and renders it.
-- **External controller API** — Excel Prime, ChatGPT or another authorized controller can orchestrate the workflow through documented commands. No particular AI is bundled or required.
-
-The workspaces share project/media services, a processing engine, extension registries, hardware management, and a versioned command API.
+Both workspaces share one project model, media catalog, render graph, effects/assets registry, job system and export engine. The product also includes optional user-invoked small AI utilities, Story-to-Video planning, reusable workflows, and a permissioned API for external controllers. It is not an autonomous prompt-driven editor.
 
 ## Planning documents
-
-1. [Product vision and principles](PRODUCT_VISION.md)
-2. [Product modes and user experience](MODES_AND_UX.md)
+1. [Product vision](PRODUCT_VISION.md)
+2. [Workspaces and UI](MODES_AND_UX.md)
 3. [System architecture](SYSTEM_ARCHITECTURE.md)
-4. [XL CLIP batch-processing plan](XL_CLIP_BATCH_PLAN.md)
-5. [XL EDIT manual-editing plan](XL_EDIT_MANUAL_PLAN.md)
-6. [Skills and editing styles](SKILLS_AND_STYLES_PLAN.md)
-7. [Extension ecosystem: models, assets, effects and packs](EXTENSION_ECOSYSTEM_PLAN.md)
-8. [Story-to-Video workflow](STORY_TO_VIDEO_PLAN.md)
-9. [API and external controller](API_AND_FUTURE_CONTROLLER.md)
-10. [Roadmap](ROADMAP.md)
-11. [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
-12. [Architecture decisions](DECISIONS.md)
+4. [XL CLIP batch processing](XL_CLIP_BATCH_PLAN.md)
+5. [XL EDIT timeline editor](XL_EDIT_MANUAL_PLAN.md)
+6. [Skills and styles](SKILLS_AND_STYLES_PLAN.md)
+7. [Extension ecosystem](EXTENSION_ECOSYSTEM_PLAN.md)
+8. [Story-to-Video](STORY_TO_VIDEO_PLAN.md)
+9. [External controller API](API_AND_FUTURE_CONTROLLER.md)
+10. [Professional feature matrix](PROFESSIONAL_FEATURE_MATRIX.md)
+11. [Platform support](PLATFORM_SUPPORT.md)
+12. [Roadmap](ROADMAP.md)
+13. [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
+14. [Architecture decisions](DECISIONS.md)
 
-## Non-negotiable scope
-
-- Core editing and rendering are AI-free and work without an AI model or external AI account.
-- External AI is optional and connects through a versioned, permissioned API.
-- Story/script interpretation may be performed by any compatible external controller; XL-VID receives structured, validated instructions rather than depending on one AI vendor.
-- Manual editing remains available and reviewable; AI-generated plans never silently override user decisions.
-- Small AI models/utilities may be installed as optional, independently managed extensions.
-- Fonts, transitions, effects, animations, templates and other asset packs are extensible.
-- Batch processing is a first-class capability.
-- A manual edit or approved story plan can become a reusable recipe/workflow and be applied to compatible media.
-- XL CLIP and XL EDIT have separate, purpose-built user interfaces.
-- New compatible extensions should be addable without modifying core modules.
-- Project and workflow definitions should be portable across Colab, Windows, and Linux where dependencies permit.
+## Product invariants
+- Two separate, polished workspaces: XL EDIT and XL CLIP.
+- XL EDIT has a real timestamp/frame-based multi-track timeline; video, audio, text, subtitle, graphics and effects remain independently selectable/editable.
+- XL CLIP is batch-first and never substitutes for the timeline editor.
+- Project/timeline data is non-destructive, versioned and portable; source media is not modified.
+- Core editing/rendering works without AI. Small AI models are optional, modular, user-invoked and independently installed.
+- No mandatory autonomous agent, hidden prompt interpreter, or unrestricted prompt-to-shell execution.
+- External controllers can use documented typed APIs with scopes and approval checks; they do not own or bypass the editing engine.
+- Extensions, model adapters, model weights, asset packs and workflows are independently managed.
+- Windows, Linux and Google Colab are primary targets. Android/Termux is a constrained companion runtime with explicit capability limits; responsive browser UI is supported.
+- Hardware, codecs, storage, memory and runtime capabilities are detected rather than assumed.
 
 ## Planning gate
-
-No production implementation begins until product scope, UX flows, architecture, story-plan schema, external-controller contract, extension contracts, batch semantics, security model, and phased roadmap have been reviewed and approved.
+Before implementation, review the complete feature matrix, project/timeline contracts, UI flows, platform capability matrix, security model, extension contracts, API schemas, export requirements and roadmap. No production code is authorized by this planning update.
