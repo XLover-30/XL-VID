@@ -1,7 +1,8 @@
 """Exact rational time primitives for frame-based media timelines.
 
-Canonical timeline values use integer ticks in a rational timebase. Floating point
-seconds are intentionally excluded from the domain representation.
+All canonical durations are integer ticks in a rational timebase. A sequence
+chooses a timebase that can represent its frame boundaries exactly; conversion
+from source clocks must be explicit and must never silently use float seconds.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from fractions import Fraction
 
 @dataclass(frozen=True, slots=True)
 class Timebase:
-    """Number of timeline ticks per second, represented exactly."""
+    """A number of integer ticks per second."""
 
     ticks_per_second: Fraction
 
@@ -24,25 +25,31 @@ class Timebase:
 
     @classmethod
     def from_frame_rate(cls, numerator: int, denominator: int = 1) -> "Timebase":
-        """Create a timebase from an exact frame rate (for example 30000/1001)."""
+        """Create a minimal ticks-per-second clock for a frame rate."""
         if numerator <= 0 or denominator <= 0:
             raise ValueError("frame-rate numerator and denominator must be positive")
         return cls(Fraction(numerator, denominator))
 
-    def frames_to_ticks(self, frames: int) -> int:
-        """Convert an integral frame count to exact ticks; reject non-integral results."""
-        if not isinstance(frames, int):
-            raise TypeError("frames must be an integer")
-        ticks = Fraction(frames) * self.ticks_per_second / self.ticks_per_second
+    def frame_duration_ticks(self, frame_rate: "FrameRate") -> int:
+        """Return one frame's duration in ticks, requiring exact representation."""
+        ticks = self.ticks_per_second / frame_rate.fraction
         if ticks.denominator != 1:
-            raise ValueError("frame count cannot be represented as an integer tick")
+            raise ValueError("timebase cannot exactly represent this frame duration")
         return ticks.numerator
 
-    def ticks_to_frames(self, ticks: int) -> int:
-        """Interpret integer ticks as frame indices on this frame-rate timebase."""
+    def frames_to_ticks(self, frames: int, frame_rate: "FrameRate") -> int:
+        if not isinstance(frames, int):
+            raise TypeError("frames must be an integer")
+        return frames * self.frame_duration_ticks(frame_rate)
+
+    def ticks_to_frames(self, ticks: int, frame_rate: "FrameRate") -> int:
         if not isinstance(ticks, int):
             raise TypeError("ticks must be an integer")
-        return ticks
+        duration = self.frame_duration_ticks(frame_rate)
+        frames, remainder = divmod(ticks, duration)
+        if remainder:
+            raise ValueError("tick value is not aligned to a frame boundary")
+        return frames
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,12 +76,15 @@ class FrameRate:
         return Fraction(frames * self.denominator, self.numerator)
 
     def seconds_to_frames(self, seconds: Fraction, *, rounding: str = "floor") -> int:
-        """Convert exact seconds to frame index with an explicit rounding policy."""
+        """Convert exact seconds to a frame index with explicit rounding."""
         value = Fraction(seconds) * self.fraction
         if rounding == "floor":
             return value.numerator // value.denominator
         if rounding == "ceil":
             return -(-value.numerator // value.denominator)
         if rounding == "nearest":
+            # Ties round away from zero; timeline media durations are non-negative.
+            if value < 0:
+                return -self.seconds_to_frames(-value / self.fraction, rounding="nearest")
             return (2 * value.numerator + value.denominator) // (2 * value.denominator)
         raise ValueError(f"unsupported rounding mode: {rounding}")
