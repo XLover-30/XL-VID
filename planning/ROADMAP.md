@@ -7,10 +7,11 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 ## Phase 0 — Planning and product decisions
 - Confirm XL CLIP and XL EDIT scope and separate UX.
 - Confirm edit-to-recipe-to-batch workflow.
+- Define Story Edit Plan schema and Story-to-Video review/approval flow.
+- Finalize external-controller API, authentication, permissions and capability discovery.
 - Finalize project, recipe, skill, model adapter/model pack, asset pack, workflow and job data contracts.
 - Define extension discovery, installation, update, rollback, trust and compatibility lifecycle.
 - Select initial UI framework and deployment model.
-- Define supported media formats and minimum runtime targets.
 - Review licensing, model/asset distribution and packaging constraints.
 **Exit:** planning documents reviewed and approved; unresolved decisions recorded.
 
@@ -20,8 +21,9 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Runtime and storage adapters.
 - Media probing/import and project persistence.
 - Hardware/encoder capability detection.
-- Extension manifest schema, registry and capability discovery (initially for built-in extensions).
-**Exit:** create/open/save a portable project; probe supported media on target runtimes; list registered capabilities.
+- Extension manifest schema, registry and capability discovery.
+- Versioned API foundation and capability endpoint.
+**Exit:** create/open/save a portable project; probe supported media; API client can discover registered capabilities.
 
 ## Phase 2 — XL CLIP batch foundation
 - Current-folder and recursive scanner.
@@ -30,7 +32,7 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Output naming/collision policies.
 - Checkpoint, retry, resume, cancellation.
 - Per-file logs and batch reports.
-**Exit:** reliably batch-process a test set with mixed supported media and recover from interruption.
+**Exit:** reliably batch-process a test set and recover from interruption.
 
 ## Phase 3 — Rendering and export foundation
 - Internal render graph.
@@ -38,7 +40,7 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Output validation and atomic finalization.
 - Resource-aware scheduling.
 - Typed render nodes for transitions, effects, fonts and overlays.
-**Exit:** deterministic render from a saved processing graph with validation and reproducible settings.
+**Exit:** deterministic render from a saved processing graph.
 
 ## Phase 4 — XL EDIT manual MVP
 - Media library, preview, tracks, clips, trim/split/move.
@@ -53,7 +55,7 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Input role mapping and recipe validation.
 - Skill and asset dependency resolution.
 - Send to XL CLIP handoff.
-**Exit:** an edit made in XL EDIT can be validated and applied to compatible media in XL CLIP with pinned dependencies.
+**Exit:** a manual edit can be validated and applied to compatible media with pinned dependencies.
 
 ## Phase 6 — Extension platform and Styles
 - Skill interface, registry, manifest validator.
@@ -63,32 +65,34 @@ The roadmap is dependency-driven. Each phase has an exit gate; later work should
 - Style preset and custom workflow editor.
 - Version pinning and dependency validation.
 - Safe handling of non-executable asset packs.
-**Exit:** install a compatible test skill and asset pack, then run a saved workflow in XL CLIP.
+**Exit:** install a compatible test skill and asset pack, then run a saved workflow.
 
-## Phase 7 — Optional model integrations
+## Phase 7 — External Controller and Story-to-Video
+- Publish Story Edit Plan JSON schema and API/OpenAPI contract.
+- Capability discovery and controller authentication/permissions.
+- Story plan validation, storyboard/scene list and timeline preview.
+- Convert approved plans into ordinary XL-VID project/timeline/render graph.
+- Render, job monitoring, output retrieval and save-as-recipe flow.
+- Reference client/SDK for external controllers; validate with a mock controller first.
+**Exit:** a separate controller can submit a script-derived structured plan, preview it, obtain approval and render a video without any AI model bundled in XL-VID.
+
+## Phase 8 — Optional model integrations
 - Model adapter/provider interface and model pack format.
 - On-demand model installation, integrity checks and resource checks.
-- First optional integrations: speech recognition/transcription, voice generation, caption generation/suggestions.
+- Optional speech recognition/transcription, voice generation and caption generation.
 - Explicit review/accept workflow for model outputs.
-**Exit:** install or remove an optional model pack without affecting core editing or non-AI batch workflows.
+**Exit:** optional model packs can be installed/removed without affecting core editing or non-AI workflows.
 
-## Phase 8 — Web UI polish and API
+## Phase 9 — Web UI polish and runtime validation
 - Distinct XL CLIP and XL EDIT interfaces.
-- Compact workspace switcher.
+- Compact workspace switcher and Storyboard/Plan Review UI.
 - Extension/model/asset manager UI.
-- FastAPI command surface and capability discovery.
-- Job progress/status and API authentication.
-- Responsive, accessible UI refinement.
-**Exit:** UI and API use the same application services and satisfy UX acceptance criteria.
-
-## Phase 9 — Runtime validation and release preparation
 - Colab, Windows, and Linux compatibility tests.
 - Packaging, dependency lock, installation docs.
-- Performance, storage and memory tests for optional models.
-- Security review of plugin, model and filesystem boundaries.
-- User documentation and release checklist.
+- Performance, storage and memory tests.
+- Security review of plugin, controller and filesystem boundaries.
 **Exit:** release candidate meets the agreed support matrix.
 
 ## Scope control
 
-Do not add autonomous AI editing, prompt-driven creative decisions, or mandatory AI dependencies during these phases. New requests must be classified as core editing, batch, skill, model integration, asset pack, style/workflow, UI, API, or runtime work.
+Do not add autonomous AI editing, prompt-driven creative decisions inside the core, or mandatory AI dependencies. New work must be classified as core editing, batch, story-plan/API, external controller, skill, model integration, asset pack, style/workflow, UI, or runtime work.
