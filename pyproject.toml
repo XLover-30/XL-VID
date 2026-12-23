@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xl-vid"
+version = "0.1.0"
+description = "Cross-platform video editing and batch processing foundation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary project; see repository licensing policy before redistribution" }
+authors = [{ name = "XL-VID contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
