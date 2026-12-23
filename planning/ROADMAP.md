@@ -1,71 +1,57 @@
 # XL-VID Product and Engineering Roadmap
 
-**Status: Planning baseline. No implementation has started or been authorized.** Delivery is dependency-ordered. Each phase requires design review, tests, documentation and acceptance sign-off.
+**Status:** Feature catalogue and sequential work-package plan prepared. Production implementation is gated on Stage 0 approval. This roadmap defines order and exit criteria, not calendar estimates.
 
-## Phase 0 — Technical contracts and risk closure
-- Finalize project/timeline/timebase schema, media references, typed render graph, recipe and Story Edit Plan.
-- Specify capability snapshot, per-operation capability matrix, structured error taxonomy, preflight result contract and resource budgets.
-- Decide UI framework, responsive layout strategy, timeline interaction/rendering approach, preview engine and audio engine.
-- Define storage/process/runtime adapters, supported codec/licensing matrix, extension manifests, API schemas, security and recovery contracts.
-- Create architecture decision records for unresolved choices; publish test strategy and feature/platform matrix.
-**Exit gate:** architecture decisions are resolved or explicitly deferred; schema/API contracts and failure/recovery behavior are review-approved. No coding before this gate.
+## Stage 0 — Technical design freeze
+Use [SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md](SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md) WP-0001 through WP-0011.
+- Freeze repository/dependency and packaging strategy.
+- Define project/sequence/track/media schema, rational timebase, VFR/audio clock policy and migrations.
+- Define typed render graph, preview/render split and parity strategy.
+- Benchmark UI framework and timeline rendering/interaction approaches.
+- Specify runtime adapters, capability/preflight/error/resource/recovery contracts.
+- Review codec/container/filter support and FFmpeg redistribution/licensing.
+- Define extension/API security, permissions and data model.
+**Exit:** documented architecture decisions, prototypes/benchmarks for high-risk choices, test plan and explicit approval.
 
-## Phase 1 — Portable foundation and diagnostics
-- Repository/package structure, configuration, logging, typed errors, SQLite persistence and schema migrations.
-- Windows/Linux/Colab/Termux runtime adapters and capability probes.
-- Runtime diagnostics screen and capability API; structured preflight evaluator with simulated capability fixtures.
-- Resource budget policy, job-state persistence, atomic file helpers and restart recovery skeleton.
-**Exit gate:** supported/limited/unsupported/unknown capabilities are accurately reported; preflight blocks incompatible operations with actionable reasons; restart restores safe job state.
+## Stage 1 — Portable foundation and diagnostics
+WP-0101 to WP-0108: configuration, logs, typed errors, SQLite, runtime/storage adapters, hardware/codec probes, capability evaluator, preflight, resource budgets, worker isolation, recovery and diagnostics UI.
+**Exit:** unsupported CPU/codec, denied permission, low disk/RAM and interrupted worker are detected or safely recovered in tests.
 
-## Phase 2 — Responsive web shell and XL CLIP vertical slice
-- Single responsive web app with desktop/tablet/mobile layout and XL EDIT/XL CLIP switcher.
-- XL CLIP scan/probe/dry-run, one deterministic operation, persistent per-file queue, progress, cancel, output verification and report.
-- Admission control, bounded concurrency, memory/disk pressure handling, checkpoint/resume and per-file failure isolation.
-**Exit gate:** same workflow works on desktop and mobile layouts where runtime permits; unsupported device operations are blocked before start; pressure does not corrupt source/project data.
+## Stage 2 — Responsive shell and XL CLIP vertical slice
+WP-0201 to WP-0207: one responsive web shell, desktop/tablet/mobile layouts, XL EDIT/XL CLIP switcher, folder scan, probe, dry-run, first deterministic operation, persistent per-file queue, output validation and reports.
+**Exit:** one complete batch workflow on desktop; mobile can inspect and control supported jobs; originals remain safe.
 
-## Phase 3 — XL EDIT core timeline vertical slice
-- Media ingest/bins, source/program preview and proxy strategy.
-- Canonical sequence with rational timebase; independent video/audio/text/subtitle tracks.
-- Frame-accurate select/move/trim/split, undo/redo, save/open, autosave/recovery and basic render.
-- Responsive mobile review/basic edit views; full timeline editing desktop-first.
-**Exit gate:** manually create, save, reopen and render a multi-track project without AI, with stable frame/timecode behavior.
+## Stage 3 — XL EDIT core vertical slice
+WP-0301 to WP-0308: project save/open, media bins, sequence/track schema, separate video/audio/text/subtitle tracks, frame-accurate timeline tools, preview, undo/redo, autosave/recovery and basic render.
+**Exit:** a user can manually create, save, reopen and render a multi-track edit without AI.
 
-## Phase 4 — Professional editing and media pipeline depth
-- Advanced trim modes, nested sequences, grouping, multicam/sync, proxies/cache, markers and keyboard customization.
-- Keyframe curves, compositing/masks/keying, stabilization/tracking only where backends support them.
-- Color controls/scopes/LUT workflow and expanded audio mixer/effects.
-- Render queue, delivery presets, metadata, output validation and project migration.
-**Exit gate:** every feature has a verified backend/platform classification and automated/manual acceptance tests.
+## Stage 4 — Professional NLE foundations
+WP-0401 to WP-0408: professional trims, keyframes, titles/captions, audio mixer, color/LUT/scopes, transitions/masks/chroma key, proxy/cache, render queue and delivery validation.
+**Exit:** core editing tools pass functional, quality and platform tests.
 
-## Phase 5 — Recipe bridge and mature batch processing
-- Publish XL EDIT sequences as versioned recipes with fixed/variable parameters and role mapping.
-- Validate dependencies, map input media and send recipes to XL CLIP.
-- Mature retries/checkpoints, skip/replace policies, resource-aware concurrency and reports.
-**Exit gate:** compatible recipe applies repeatably to a media folder with pinned dependencies and per-file recovery.
+## Stage 5 — Advanced desktop and mobile pro workflows
+WP-0501 to WP-0507: nested/compound sequences, multicam, stabilization/tracking/optical flow, advanced audio/color research, mobile touch timeline, speed ramps, keyframes, masks and project handoff.
+**Exit:** each feature has an operation-level capability check and a tested fallback or clear unsupported state.
 
-## Phase 6 — Extensions and optional AI
-- Skill/operation, backend, asset-pack and model-pack contracts; extension manager and isolation.
-- Optional user-invoked speech-to-text, VAD/silence/scene detection, subtitle alignment and smart reframing where hardware permits.
-- On-demand model loading, resource budgets and graceful release under pressure.
-**Exit gate:** removing models/extensions does not break core workflows; unsupported AI tasks fail preflight with a clear explanation.
+## Stage 6 — Recipe bridge and XL CLIP maturity
+WP-0601 to WP-0605: export recipes from EDIT, dependency pinning, role mapping, per-file variables, advanced checkpoints/retry and optional watch folders.
+**Exit:** a saved EDIT recipe processes compatible folders repeatably with validated outputs.
 
-## Phase 7 — Story-to-Video and external controller API
-- Versioned Story Edit Plan, storyboard/timeline preview and approval.
-- Typed project/timeline/batch/render API, scopes, audit, reference SDK and mock controller tests.
-**Exit gate:** user-approved structured plans create editable projects and render through normal engine services.
+## Stage 7 — Extensions and optional AI
+WP-0701 to WP-0705: skills, asset packs, model adapters/packs, optional speech/caption/VAD/scene/reframe tasks, isolation and lifecycle.
+**Exit:** AI/extensions can be removed without breaking core; every model task is user-invoked and preflighted.
 
-## Phase 8 — Cross-platform hardening and release
-- Windows/Linux packaging, Colab setup, Termux constrained support and responsive browser verification.
-- Device/runtime test matrix, codec/licensing review, performance/security regression, recovery and accessibility tests.
-- Documentation, support tiers, release notes and migration policy.
-**Exit gate:** published support matrix is evidence-backed; no unsupported feature is advertised as available.
+## Stage 8 — Story plans and external integrations
+WP-0801 to WP-0804: Story Edit Plan, storyboard review, generated-asset provenance, typed controller API and optional cloud collaboration feasibility.
+**Exit:** user-approved plans become editable projects; controllers cannot bypass permissions or validation.
 
-## Workstream dependency rules
-- Project/timebase/render contracts precede editor implementation.
-- Capability/preflight/resource safety precedes heavy batch/render/model execution.
-- Responsive shell precedes detailed workspace UI.
-- XL EDIT core precedes recipe-to-batch bridge.
-- Core deterministic workflows precede optional AI and controller integrations.
+## Stage 9 — Release hardening
+WP-0901 to WP-0905: Windows/Linux packaging, Colab setup, constrained Termux support, responsive/accessibility tests, codec/license/security/performance audits, crash/OOM/disk-full/session-loss tests and release docs.
+**Exit:** published support matrix matches tested capabilities and recovery evidence.
 
-## Release governance
-No production implementation begins until Phase 0 is reviewed and explicitly approved. Roadmap phase exits require evidence, not visual demos alone.
+## Dependency and governance rules
+- Feature IDs live in [FEATURE_CATALOGUE_AND_BENCHMARK.md](FEATURE_CATALOGUE_AND_BENCHMARK.md); work package IDs live in [SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md](SEQUENTIAL_ENGINEERING_WORK_PACKAGES.md).
+- One package at a time: implement → test → review → document → checkpoint → accept.
+- No phase is complete based on mock UI or a successful demo alone.
+- Deferred P2/P3 features remain visible and are not silently removed.
+- No production code before Stage 0 decisions and explicit approval.
