@@ -6,11 +6,11 @@ XL-VID is a modular, cross-platform video production suite with two distinct wor
 - **XL EDIT:** a professional-style, timestamp-accurate, multi-track non-linear editor for video, audio, text, subtitles, graphics, effects and color.
 - **XL CLIP:** a high-throughput processing and batch workspace for folders of video/audio/image media, profiles and reusable recipes.
 
-Both workspaces share one project model, media catalog, render graph, effects/assets registry, job system and export engine. The product also includes optional user-invoked small AI utilities, Story-to-Video planning, reusable workflows, and a permissioned API for external controllers. It is not an autonomous prompt-driven editor.
+Both workspaces share one project model, media catalog, render graph, effects/assets registry, job system, capability/preflight services and export engine. The product includes optional user-invoked small AI utilities, Story-to-Video planning, extensible workflows and a permissioned API. It is not an autonomous prompt-driven editor.
 
 ## Planning documents
 1. [Product vision](PRODUCT_VISION.md)
-2. [Workspaces and UI](MODES_AND_UX.md)
+2. [Workspaces and responsive UI](MODES_AND_UX.md)
 3. [System architecture](SYSTEM_ARCHITECTURE.md)
 4. [XL CLIP batch processing](XL_CLIP_BATCH_PLAN.md)
 5. [XL EDIT timeline editor](XL_EDIT_MANUAL_PLAN.md)
@@ -20,9 +20,11 @@ Both workspaces share one project model, media catalog, render graph, effects/as
 9. [External controller API](API_AND_FUTURE_CONTROLLER.md)
 10. [Professional feature matrix](PROFESSIONAL_FEATURE_MATRIX.md)
 11. [Platform support](PLATFORM_SUPPORT.md)
-12. [Roadmap](ROADMAP.md)
-13. [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
-14. [Architecture decisions](DECISIONS.md)
+12. [Mobile resilience and error handling](MOBILE_RESILIENCE_AND_ERROR_HANDLING.md)
+13. [Technical readiness review](TECHNICAL_READINESS_REVIEW.md)
+14. [Roadmap](ROADMAP.md)
+15. [Acceptance criteria](ACCEPTANCE_CRITERIA.md)
+16. [Architecture decisions](DECISIONS.md)
 
 ## Product invariants
 - Two separate, polished workspaces: XL EDIT and XL CLIP.
@@ -30,11 +32,13 @@ Both workspaces share one project model, media catalog, render graph, effects/as
 - XL CLIP is batch-first and never substitutes for the timeline editor.
 - Project/timeline data is non-destructive, versioned and portable; source media is not modified.
 - Core editing/rendering works without AI. Small AI models are optional, modular, user-invoked and independently installed.
-- No mandatory autonomous agent, hidden prompt interpreter, or unrestricted prompt-to-shell execution.
-- External controllers can use documented typed APIs with scopes and approval checks; they do not own or bypass the editing engine.
+- No mandatory autonomous agent or unrestricted prompt-to-shell execution.
+- External controllers use documented typed APIs with scopes and approval checks.
 - Extensions, model adapters, model weights, asset packs and workflows are independently managed.
-- Windows, Linux and Google Colab are primary targets. Android/Termux is a constrained companion runtime with explicit capability limits; responsive browser UI is supported.
+- Windows, Linux and Google Colab are primary targets. Android/Termux is a constrained companion runtime with explicit per-feature capability limits.
+- One responsive web UI adapts to desktop/tablet/mobile; UI responsiveness never substitutes for backend capability checks.
 - Hardware, codecs, storage, memory and runtime capabilities are detected rather than assumed.
+- Expensive work must pass preflight and use resource-aware scheduling, checkpointing and restart recovery.
 
 ## Planning gate
-Before implementation, review the complete feature matrix, project/timeline contracts, UI flows, platform capability matrix, security model, extension contracts, API schemas, export requirements and roadmap. No production code is authorized by this planning update.
+Before implementation, approve the technical readiness review, project/timeline contracts, UI flows, capability/error model, resource/recovery design, security model, extension contracts, API schemas, export requirements and phased roadmap. No production code is authorized by this planning update.
